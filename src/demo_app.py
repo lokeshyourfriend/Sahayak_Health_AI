@@ -1162,7 +1162,7 @@ function resetStages() {
 function fmtVal(key, raw) {
   try {
     const obj = JSON.parse(raw);
-    if (key === 'symptoms' && Array.isArray(obj)) return obj.join(', ');
+    if (key === 'symptoms' && Array.isArray(obj)) return obj.flat(Infinity).join(', ');
     if (key === 'severity_json') return `severity ${obj.severity} — ${obj.reason || ''}`;
     if (key === 'followup') return obj.needed ? `Q: ${obj.question}` : 'No follow-up needed';
     if (key === 'triage_decision') return `${obj.triage_level} (${obj.rule_applied || ''})`;
