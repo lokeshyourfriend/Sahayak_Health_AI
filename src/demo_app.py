@@ -68,7 +68,7 @@ from sahayak_tools import (
 )
 
 MODEL_ID = "hermes3:8b"
-OLLAMA_MODEL = LiteLlm(model=f"ollama_chat/{MODEL_ID}", api_base="http://localhost:11434")
+OLLAMA_MODEL = LiteLlm(model=f"ollama_chat/{MODEL_ID}", api_base="https://outscore-sanitary-huskiness.ngrok-free.dev")
 DISCLAIMER = (
     "This is decision support guidance only. Always consult a qualified "
     "medical professional for diagnosis and treatment."
