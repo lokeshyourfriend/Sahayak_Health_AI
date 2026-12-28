@@ -1166,7 +1166,7 @@ function fmtVal(key, raw) {
     if (key === 'symptoms' && Array.isArray(obj)) {
       return obj.flat(Infinity).map(item =>
           typeof item === 'object' && item !== null
-              ? item.name
+              ? item.symptom
               : item
       ).filter(Boolean).join(', ');
     }
