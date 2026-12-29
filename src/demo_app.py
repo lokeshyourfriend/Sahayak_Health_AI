@@ -1067,6 +1067,19 @@ HTML = r"""<!DOCTYPE html>
         </button>
       </div>
       <textarea id="inp" placeholder="Describe the patient's symptoms in plain language..."></textarea>
+      
+      <h3>CAPTCHA Verification</h3>
+  
+      <div id="captcha"></div>
+      <br>
+  
+      <input type="text" id="captchaInput" placeholder="Enter CAPTCHA">
+  
+      <button onclick="generateCaptcha()">Refresh</button>
+      <!--<button onclick="verifyCaptcha()">Verify</button>-->
+  
+      <p id="message"></p>
+    
       <button class="run-btn" id="runBtn" onclick="runTriage()">Run triage ▶</button>
     </div>
 
@@ -1274,6 +1287,7 @@ function attachES(es) {
 function runTriage() {
   const q = document.getElementById('inp').value.trim();
   if (!q) return;
+  if(!verifyCaptcha()) return;
   resetStages();
   pendingSid = null;
   document.getElementById('runBtn').disabled = true;
@@ -1301,6 +1315,50 @@ function skipAnswer() {
   pendingSid = null;
 }
 </script>
+    <script>
+        let captchaCode = "";
+
+        function generateCaptcha() {
+            const chars =
+                "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+            captchaCode = "";
+
+            for (let i = 0; i < 6; i++) {
+                captchaCode += chars[
+                    Math.floor(Math.random() * chars.length)
+                ];
+            }
+
+            document.getElementById("captcha").innerText =
+                captchaCode;
+
+            document.getElementById("captchaInput").value = "";
+            document.getElementById("message").innerText = "";
+        }
+
+        function verifyCaptcha() {
+            const userInput =
+                document.getElementById("captchaInput").value;
+
+            if (!userInput) return false;
+
+            if (userInput.toUpperCase() === captchaCode) {
+                document.getElementById("message").innerText =
+                    "CAPTCHA Verified Successfully!";
+                    return true;
+            } else {
+                document.getElementById("message").innerText =
+                    "Invalid CAPTCHA. Try Again!";
+
+                generateCaptcha();
+                return false;
+            }
+        }
+
+        // Generate CAPTCHA on page load
+        generateCaptcha();
+    </script>
 </body>
 </html>
 """
