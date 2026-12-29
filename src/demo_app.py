@@ -1164,11 +1164,13 @@ function fmtVal(key, raw) {
     const obj = JSON.parse(raw);
     //if (key === 'symptoms' && Array.isArray(obj)) return obj.flat(Infinity).join(', ');
     if (key === 'symptoms' && Array.isArray(obj)) {
-      return obj.flat(Infinity).map(item =>
-          typeof item === 'object' && item !== null
-              ? item.symptom
-              : item
-      ).filter(Boolean).join(', ');
+        return obj.flat(Infinity).map(item =>
+            item && typeof item === 'object'
+                ? Object.entries(item)
+                    .map(([k, v]) => `${k}: ${v}`)
+                    .join(', ')
+                : item
+        ).join(', ');
     }
     if (key === 'severity_json') return `severity ${obj.severity} — ${obj.reason || ''}`;
     if (key === 'followup') return obj.needed ? `Q: ${obj.question}` : 'No follow-up needed';
