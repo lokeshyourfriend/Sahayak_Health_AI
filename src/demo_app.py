@@ -48,8 +48,8 @@ from fastapi.security import HTTPBasic, HTTPBasicCredentials
 security = HTTPBasic()
 
 def verify_credentials(credentials: Annotated[HTTPBasicCredentials, Depends(security)]):
-    is_user_ok = secrets.compare_digest(credentials.username.encode("utf8"), b"admin")
-    is_pass_ok = secrets.compare_digest(credentials.password.encode("utf8"), b"secret123")
+    is_user_ok = secrets.compare_digest(credentials.username.encode("utf8"), b"@dmin")
+    is_pass_ok = secrets.compare_digest(credentials.password.encode("utf8"), b"$ecret@123")
     if not (is_user_ok and is_pass_ok):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
@@ -1308,7 +1308,10 @@ function attachES(es) {
 
 function runTriage() {
   const q = document.getElementById('inp').value.trim();
-  if (!q) return;
+  if (!q) { 
+    document.getElementById("message-captcha").innerHTML = "Please enter query!";
+    return;   
+  }
   if(!verifyCaptcha()) return;
   resetStages();
   pendingSid = null;
