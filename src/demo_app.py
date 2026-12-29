@@ -1079,7 +1079,7 @@ HTML = r"""<!DOCTYPE html>
       <input type="text" id="captchaInput" placeholder="Enter CAPTCHA">
       <!--<button onclick="verifyCaptcha()">Verify</button>-->
   
-      <div id="message-capthca"></div>
+      <div id="message-captcha"></div>
     
       <button class="run-btn" id="runBtn" onclick="runTriage()">Run triage ▶</button>
     </div>
@@ -1340,20 +1340,17 @@ function skipAnswer() {
 
         function verifyCaptcha() {
             const userInput =  document.getElementById("captchaInput").value;
-
+            
             if (!userInput) {
-                document.getElementById("message-capthca").innerText = "Invalid CAPTCHA. Try Again!";
+                document.getElementById("message-captcha").innerHtml = "Please enter captcha!";
                 return false;
             }
             
             if (userInput.toUpperCase() === captchaCode) {
-                document.getElementById("message-capthca").innerText =
-                    "CAPTCHA Verified Successfully!";
-                    return true;
+                document.getElementById("message-captcha").innerHtml = "CAPTCHA Verified Successfully!";
+                return true;
             } else {
-                document.getElementById("message-capthca").innerText =
-                    "Invalid CAPTCHA. Try Again!";
-
+                document.getElementById("message-captcha").innerHtml = "Invalid CAPTCHA. Try Again!";
                 generateCaptcha();
                 return false;
             }
