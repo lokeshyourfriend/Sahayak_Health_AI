@@ -40,6 +40,26 @@ from fastapi.responses import HTMLResponse, StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
 
+import secrets
+from typing import Annotated
+from fastapi import Depends, HTTPException, status
+from fastapi.security import HTTPBasic, HTTPBasicCredentials
+
+security = HTTPBasic()
+
+def verify_credentials(credentials: Annotated[HTTPBasicCredentials, Depends(security)]):
+    is_user_ok = secrets.compare_digest(credentials.username.encode("utf8"), b"admin")
+    is_pass_ok = secrets.compare_digest(credentials.password.encode("utf8"), b"secret123")
+    if not (is_user_ok and is_pass_ok):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Incorrect credentials",
+            headers={"WWW-Authenticate": 'Basic realm="Restricted Area"'},
+        )
+    return credentials.username
+
+# Apply the password check to EVERY route in the app
+
 from google.adk.models.lite_llm import LiteLlm
 from google.adk.agents import LlmAgent, SequentialAgent
 from google.adk.runners import Runner
@@ -189,7 +209,8 @@ PHASE_B_KEYS = [
 ]
 
 # ── FastAPI ────────────────────────────────────────────────────────────────────
-app = FastAPI(title="Sahayak Demo")
+#app = FastAPI(title="Sahayak Demo")
+app = FastAPI(title="Sahayak Demo", dependencies=[Depends(verify_credentials)])
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
 
@@ -1335,22 +1356,22 @@ function skipAnswer() {
                 captchaCode;
 
             document.getElementById("captchaInput").value = "";
-            document.getElementById("message").innerText = "";
+            document.getElementById("message").innerHTML = "";
         }
 
         function verifyCaptcha() {
             const userInput =  document.getElementById("captchaInput").value;
             
             if (!userInput) {
-                document.getElementById("message-captcha").innerHtml = "Please enter captcha!";
+                document.getElementById("message-captcha").innerHTML = "Please enter captcha!";
                 return false;
             }
             
             if (userInput.toUpperCase() === captchaCode) {
-                document.getElementById("message-captcha").innerHtml = "CAPTCHA Verified Successfully!";
+                document.getElementById("message-captcha").innerHTML = "CAPTCHA Verified Successfully!";
                 return true;
             } else {
-                document.getElementById("message-captcha").innerHtml = "Invalid CAPTCHA. Try Again!";
+                document.getElementById("message-captcha").innerHTML = "Invalid CAPTCHA. Try Again!";
                 generateCaptcha();
                 return false;
             }
