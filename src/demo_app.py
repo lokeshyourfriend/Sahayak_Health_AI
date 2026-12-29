@@ -1033,9 +1033,9 @@ HTML = r"""<!DOCTYPE html>
     .main { grid-template-columns: 1fr; }
   }
   #message-captcha {color:red; font-size:12px; padding:5px;}
-  #captcha {color:green;font-weight:bold;padding:5px 5px 5px 0px;}
+  #captcha {color:green;font-weight:bold;padding:5px 5px 5px 0px;display:inline}
   #captcha-button{background-color: #2a4a3a; color: #ffffff; padding: 5px;}
-  #captchaInput { width: 75%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 13px; resize: vertical; font-family: inherit; }
+  #captchaInput { width: 60%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 13px; resize: vertical; font-family: inherit; }
 </style>
 </head>
 <body>
@@ -1071,17 +1071,15 @@ HTML = r"""<!DOCTYPE html>
         </button>
       </div>
       <textarea id="inp" placeholder="Describe the patient's symptoms in plain language..."></textarea>
-      
-      <h3>CAPTCHA Verification</h3>
   
       <div id="captcha"></div>
-       
-      <input type="text" id="captchaInput" placeholder="Enter CAPTCHA">
   
       <button onclick="generateCaptcha()" id="captcha-button">Refresh</button>
+       
+      <input type="text" id="captchaInput" placeholder="Enter CAPTCHA">
       <!--<button onclick="verifyCaptcha()">Verify</button>-->
   
-      <p id="message-capthca"></p>
+      <div id="message-capthca"></div>
     
       <button class="run-btn" id="runBtn" onclick="runTriage()">Run triage ▶</button>
     </div>
